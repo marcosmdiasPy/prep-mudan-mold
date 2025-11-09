@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ molde.nome }}</h2>
+<p>Tempo padrão: {{ molde.tempo_padrao }} minutos</p>
+<h3>Problemas comuns:</h3>
+<ul>
+    {% for p in problemas %}
+        <li>{{ p }}</li>
+    {% endfor %}
+</ul>
+<p><a href="{{ url_for('index') }}">← Voltar</a></p>
+{% endblock %}

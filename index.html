@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Máquinas</h2>
+<ul>
+    {% for m in maquinas %}
+    <li>
+        <a href="{{ url_for('maquina', id=m.id) }}">{{ m.nome }}</a>
+        — Molde atual: {{ m.molde_atual }}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

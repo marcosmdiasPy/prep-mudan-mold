@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ maquina.nome }}</h2>
+<form method="post">
+    <h3>Checklist de troca de molde</h3>
+    {% for item in checklist %}
+        <label>
+            <input type="checkbox" name="{{ item.id }}" {% if item.status %}checked{% endif %}>
+            {{ item.item }}
+        </label><br>
+    {% endfor %}
+    <button type="submit">Salvar checklist</button>
+</form>
+<p><a href="{{ url_for('index') }}">← Voltar</a></p>
+{% endblock %}
